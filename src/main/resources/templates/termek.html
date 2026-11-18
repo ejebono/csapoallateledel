@@ -9,10 +9,11 @@
 <body>
 
 <div class="container">
-    <!-- FEJLÉC -->
     <header class="navbar">
         <div class="logo">
-            <img th:src="@{/images/logo.jpg}" alt="Csapó Állateledel Logo">
+            <a th:href="@{/}">
+                <img th:src="@{/images/logo.png}" alt="Csapó Állateledel Logo">
+            </a>
         </div>
         <nav>
             <ul>
@@ -20,58 +21,57 @@
                 <li><a th:href="@{/termek}">Termékek</a></li>
                 <li><a th:href="@{/elerhetoseg}">Elérhetőség</a></li>
                 <li><a th:href="@{/fiok}">Fiók</a></li>
+                <li>
+                    <a th:href="@{/kosar}">
+                        Kosár <span th:if="${session.kosar != null && !session.kosar.isEmpty()}" th:text="'(' + ${session.kosar.size()} + ')'"></span>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
 
     <section class="products-section">
         <h1 class="page-title">Összes Termékünk</h1>
+        <form th:action="@{/termek}" method="get" class="filter-section">
+            <div class="filter-group">
+                <label for="faj">Állatfaj:</label>
+                <select id="faj" name="faj" onchange="this.form.submit()">
+                    <option value="" th:selected="${kivalasztottFaj == null || kivalasztottFaj == ''}">-- Összes állat --</option>
+                    <option value="kutya" th:selected="${kivalasztottFaj == 'kutya'}">Kutya</option>
+                    <option value="macska" th:selected="${kivalasztottFaj == 'macska'}">Macska</option>
+                    <option value="madar" th:selected="${kivalasztottFaj == 'madar'}">Madár</option>
+                    <option value="hal" th:selected="${kivalasztottFaj == 'hal'}">Hal</option>
+                </select>
+            </div>
 
+            <div class="filter-group">
+                <label for="kategoria">Kategória / Típus:</label>
+                <select id="kategoria" name="kategoria">
+                    <option value="" th:selected="${kivalasztottKategoria == null || kivalasztottKategoria == ''}">-- Összes kategória --</option>
+                    <option value="szaraztap" th:selected="${kivalasztottKategoria == 'szaraztap'}">Száraztáp</option>
+                    <option value="nedvestap" th:selected="${kivalasztottKategoria == 'nedvestap'}">Nedvestáp</option>
+                    <option value="jutalomfalat" th:selected="${kivalasztottKategoria == 'jutalomfalat'}">Jutalomfalat</option>
+                    <option value="jatek" th:selected="${kivalasztottKategoria == 'jatek'}">Játék</option>
+                    <option value="alom" th:selected="${kivalasztottKategoria == 'alom'}">Alom</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn" style="align-self: flex-end; width: auto; padding: 10px 20px;">Szűrés</button>
+            <a th:href="@{/termek}" class="submit-btn" style="align-self: flex-end; width: auto; padding: 10px 20px; background-color: #777; text-decoration: none; text-align: center;">Alaphelyzet</a>
+        </form>
         <div class="product-list">
-            <div class="product-card">
-                <img th:src="@{/images/logo.jpg}" alt="Kutyatáp">
-                <h3>Prémium Kutyatáp 10kg</h3>
-                <p class="price">8 990 Ft</p>
-                <button class="cart-btn">Kosárba</button>
-            </div>
-
-            <div class="product-card">
-                <img th:src="@{/images/logo.jpg}" alt="Macska eledel">
-                <h3>Alutasakos Macskaeledel</h3>
-                <p class="price">1 490 Ft</p>
-                <button class="cart-btn">Kosárba</button>
-            </div>
-
-            <div class="product-card">
-                <img th:src="@{/images/logo.jpg}" alt="Kutya játék">
-                <h3>Kutyajáték csont</h3>
-                <p class="price">2 190 Ft</p>
-                <button class="cart-btn">Kosárba</button>
-            </div>
-
-            <div class="product-card">
-                <img th:src="@{/images/logo.jpg}" alt="Kaparófa">
-                <h3>Mászóka és Kaparófa</h3>
-                <p class="price">18 500 Ft</p>
-                <button class="cart-btn">Kosárba</button>
-            </div>
-
-            <div class="product-card">
-                <img th:src="@{/images/logo.jpg}" alt="Hormonmentes táp">
-                <h3>Kisállat Magkeverék 1kg</h3>
-                <p class="price">1 290 Ft</p>
-                <button class="cart-btn">Kosárba</button>
-            </div>
-
-            <div class="product-card">
-                <img th:src="@{/images/logo.jpg}" alt="Macskaalom">
-                <h3>Prémium Macskaalom 5L</h3>
-                <p class="price">3 490 Ft</p>
-                <button class="cart-btn">Kosárba</button>
+            <div class="product-card" th:each="t : ${termekek}">
+                <img th:src="@{${t.kepUtvonal}}" th:alt="${t.nev}">
+                <h3 th:text="${t.nev}">Termék neve</h3>
+                <p th:text="${t.leiras}">Termék leírása...</p>
+                <p class="price" th:text="${t.ar} + ' Ft'">0 Ft</p>
+                <form th:action="@{/kosar/hozzaad}" method="post" style="width: 100%;">
+                    <input type="hidden" name="termekId" th:value="${t.id}">
+                    <button type="submit" class="cart-btn">Kosárba</button>
+                </form>
             </div>
         </div>
     </section>
-
     <footer class="footer">
         <p>&copy; 2026 Csapó Állateledel. Minden jog fenntartva.</p>
     </footer>

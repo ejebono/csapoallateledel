@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kosár - Csapó Állateledel Webáruház</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <header class="navbar">
+        <div class="logo">
+            <a th:href="@{/}">
+                <img th:src="@{/images/logo.png}" alt="Csapó Állateledel Logo">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a th:href="@{/}">Kezdőlap</a></li>
+                <li><a th:href="@{/termek}">Termékek</a></li>
+                <li><a th:href="@{/elerhetoseg}">Elérhetőség</a></li>
+                <li><a th:href="@{/fiok}">Fiók</a></li>
+                <li><a th:href="@{/kosar}">Kosár</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="products-section">
+        <h1 class="page-title">Kosár tartalma</h1>
+
+        <div th:if="${kosarElemek.isEmpty()}" class="empty-cart">
+            <p>A kosarad jelenleg üres.</p>
+            <a th:href="@{/termek}" class="submit-btn cart-back-btn">Vissza a termékekhez</a>
+        </div>
+
+        <div th:if="${!kosarElemek.isEmpty()}" class="cart-container">
+            <table class="cart-table">
+                <thead>
+                <tr>
+                    <th>Termék</th>
+                    <th>Egységár</th>
+                    <th>Mennyiség</th>
+                    <th>Részösszeg</th>
+                    <th>Művelet</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="elem : ${kosarElemek}">
+                    <td class="cart-product-name" th:text="${elem.termek.nev}">Termék</td>
+                    <td th:text="${elem.termek.ar} + ' Ft'">0 Ft</td>
+                    <td th:text="${elem.mennyiseg} + ' db'">1 db</td>
+                    <td class="cart-subtotal" th:text="${elem.osszeg} + ' Ft'">0 Ft</td>
+                    <td>
+                        <form th:action="@{/kosar/torol}" method="post">
+                            <input type="hidden" name="termekId" th:value="${elem.termek.id}">
+                            <button type="submit" class="cart-delete-btn">Törlés</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="cart-summary">
+                <h3>Végösszeg: <span th:text="${vegosszeg} + ' Ft'">0 Ft</span></h3>
+                <a th:href="@{/termek}" class="submit-btn cart-continue-btn">Vásárlás folytatása</a>
+                <button type="button" class="submit-btn cart-order-btn">Megrendelés leadása</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Csapó Állateledel. Minden jog fenntartva.</p>
+    </footer>
+</div>
+
+</body>
+</html>

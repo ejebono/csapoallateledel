@@ -376,21 +376,177 @@ html {
     color: #c85822;
     text-decoration: underline;
 }
-.account-switch {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid #eeeeee;
-    font-size: 14px;
-    color: #555555;
+.tab-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #e0e0e0;
 }
-.account-switch a {
-    color: #507a2a;
+.tab-btn {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    font-size: 16px;
     font-weight: bold;
-    text-decoration: none;
-    transition: color 0.2s ease;
+    cursor: pointer;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+.tab-btn.active {
+    color: #4d7c0f;
+    border-bottom: 3px solid #4d7c0f;
+}
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+.filter-section {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    justify-content: center;
+    background-color: #ffffff;
+    padding: 20px 25px;
+    border-radius: 12px;
+    border: 1px solid #e0e0d8;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 35px;
+    flex-wrap: wrap;
 }
 
-.account-switch a:hover {
-    color: #7fa64b;
-    text-decoration: underline;
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 200px;
 }
+
+.filter-group label {
+    font-weight: bold;
+    color: #3d281a;
+    font-size: 14px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+    color: #333333;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: #507a2a;
+    box-shadow: 0 0 5px rgba(80, 122, 42, 0.3);
+}
+.footer {
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 40px;
+    border-top: 1px solid #e0e0d8;
+    color: #777777;
+    font-size: 14px;
+}
+.empty-cart{
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    padding: 20px;
+}
+/* --- KOSÁR OLDAL --- */
+.empty-cart {
+    background-color: white;
+    border-radius: 10px;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.empty-cart p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.cart-container {
+    background-color: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.cart-table thead tr {
+    border-bottom: 2px solid #e0e0d8;
+}
+
+.cart-table tbody tr {
+    border-bottom: 1px solid #eee;
+}
+
+.cart-table th,
+.cart-table td {
+    padding: 12px;
+}
+
+.cart-product-name {
+    font-weight: bold;
+}
+
+.cart-subtotal {
+    font-weight: bold;
+    color: #507a2a;
+}
+
+.cart-delete-btn {
+    border: none;
+    background-color: #c85822;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cart-delete-btn:hover {
+    background-color: #a64619;
+}
+
+.cart-summary {
+    text-align: right;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 2px solid #e0e0d8;
+}
+
+.cart-summary h3 {
+    font-size: 22px;
+    color: #3d281a;
+    margin-bottom: 15px;
+}
+
+.cart-back-btn,
+.cart-continue-btn,
+.cart-order-btn {
+    display: inline-block;
+    width: auto;
+    text-decoration: none;
+}
+
+.cart-continue-btn {
+    background-color: #777;
+    margin-right: 10px;
+}
+

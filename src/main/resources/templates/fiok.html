@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fiók - Csapó Állateledel Webáruház</title>
+    <title>Bejelentkezés - Csapó Állateledel Webáruház</title>
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
@@ -11,7 +11,9 @@
 <div class="container">
     <header class="navbar">
         <div class="logo">
-            <img th:src="@{/images/logo.png}" alt="Csapó Állateledel Logo">
+            <a th:href="@{/}">
+                <img th:src="@{/images/logo.png}" alt="Csapó Állateledel Logo">
+            </a>
         </div>
         <nav>
             <ul>
@@ -25,18 +27,31 @@
 
     <section class="account-section">
         <div class="account-container">
+
+            <div th:if="${uzenet}" class="alert alert-success">
+                <p th:text="${uzenet}"></p>
+            </div>
+            <div th:if="${hiba}" class="alert alert-danger">
+                <p th:text="${hiba}"></p>
+            </div>
+
+            <div class="tab-buttons">
+                <a th:href="@{/fiok}" class="tab-btn active">Bejelentkezés</a>
+                <a th:href="@{/regisztracio}" class="tab-btn">Regisztráció</a>
+            </div>
+
             <h1 class="page-title">Bejelentkezés</h1>
             <p class="account-intro">Lépj be a fiókodba a megrendeléseid nyomon követéséhez!</p>
 
-            <form class="account-form">
+            <form class="account-form" th:action="@{/bejelentkezes}" method="post">
                 <div class="form-group">
                     <label for="email">E-mail cím</label>
-                    <input type="email" id="email" placeholder="janos@example.com" required>
+                    <input type="email" id="email" name="email" placeholder="janos@example.com" required>
                 </div>
 
                 <div class="form-group">
                     <label for="password">Jelszó</label>
-                    <input type="password" id="password" placeholder="••••••••" required>
+                    <input type="password" id="password" name="jelszo" placeholder="••••••••" required>
                 </div>
 
                 <div class="form-options">
@@ -49,9 +64,6 @@
                 <button type="submit" class="submit-btn">Bejelentkezés</button>
             </form>
 
-            <div class="account-switch">
-                <p>Még nincs fiókod? <a href="#">Regisztrálj itt!</a></p>
-            </div>
         </div>
     </section>
 

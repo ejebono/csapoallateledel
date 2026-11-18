@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hu" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regisztráció - Csapó Állateledel Webáruház</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="container">
+    <header class="navbar">
+        <div class="logo">
+            <a th:href="@{/}">
+                <img th:src="@{/images/logo.png}" alt="Csapó Állateledel Logo">
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a th:href="@{/}">Kezdőlap</a></li>
+                <li><a th:href="@{/termek}">Termékek</a></li>
+                <li><a th:href="@{/elerhetoseg}">Elérhetőség</a></li>
+                <li><a th:href="@{/fiok}">Fiók</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="account-section">
+        <div class="account-container">
+
+            <div th:if="${uzenet}" class="alert alert-success">
+                <p th:text="${uzenet}"></p>
+            </div>
+            <div th:if="${hiba}" class="alert alert-danger">
+                <p th:text="${hiba}"></p>
+            </div>
+
+            <div class="tab-buttons">
+                <a th:href="@{/fiok}" class="tab-btn">Bejelentkezés</a>
+                <a th:href="@{/regisztracio}" class="tab-btn active">Regisztráció</a>
+            </div>
+
+            <h1 class="page-title">Regisztráció</h1>
+            <p class="account-intro">Hozz létre egy új fiókot a gyorsabb vásárláshoz!</p>
+
+            <form class="account-form" th:action="@{/regisztracio}" method="post">
+                <div class="form-group">
+                    <label for="reg-email">E-mail cím</label>
+                    <input type="email" id="reg-email" name="email" placeholder="janos@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Jelszó</label>
+                    <input type="password" id="reg-password" name="jelszo" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Regisztráció</button>
+            </form>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Csapó Állateledel. Minden jog fenntartva.</p>
+    </footer>
+</div>
+
+</body>
+</html>
